@@ -295,7 +295,7 @@ class Database extends ScopedElement
      */
     public function setHeavyIndexing($v)
     {
-        $this->heavyIndexing = (boolean) $v;
+        $this->heavyIndexing = (bool) $v;
     }
 
     /**
@@ -416,15 +416,16 @@ class Database extends ScopedElement
         if ($data instanceof Table) {
             $tbl = $data; // alias
             $tbl->setDatabase($this);
-            if (isset($this->tablesByName[$tbl->getName()])) {
+            if (isset($this->tablesByName[$tbl->getName() ?? ''])) {
                 throw new EngineException(sprintf('Table "%s" declared twice', $tbl->getName()));
             }
             if ($tbl->getSchema() === null) {
                 $tbl->setSchema($this->getSchema());
             }
             $this->tableList[] = $tbl;
-            $this->tablesByName[$tbl->getName()] = $tbl;
-            $this->tablesByLowercaseName[strtolower($tbl->getName())] = $tbl;
+            $name = $tbl->getName() ?? '';
+            $this->tablesByName[$name] = $tbl;
+            $this->tablesByLowercaseName[strtolower($name)] = $tbl;
             $this->tablesByPhpName[$tbl->getPhpName()] = $tbl;
             if (strpos($tbl->getNamespace() ?? '', '\\') === 0) {
                 $tbl->setNamespace(substr($tbl->getNamespace(), 1));

@@ -183,6 +183,7 @@ abstract class OMBuilder extends DataModelBuilder
 
     public function declareClassNamespace($class, $namespace = '')
     {
+        $namespace ??= '';
         if (isset($this->declaredClasses[$namespace]) && in_array($class, $this->declaredClasses[$namespace])) {
             return;
         }

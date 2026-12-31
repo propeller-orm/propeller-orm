@@ -190,7 +190,7 @@ class PropelCollection extends ArrayObject
      */
     public function isOdd()
     {
-        return (boolean) ($this->getInternalIterator()->key() % 2);
+        return (bool) ($this->getInternalIterator()->key() % 2);
     }
 
     /**
@@ -382,7 +382,7 @@ class PropelCollection extends ArrayObject
      */
     public function getIterator(): Iterator
     {
-        $this->iterator = new ArrayIterator($this);
+        $this->iterator = parent::getIterator();
 
         return $this->iterator;
     }
@@ -628,7 +628,7 @@ class PropelCollection extends ArrayObject
         foreach ($this as $key => $obj) {
             $key = null === $keyColumn ? $key : $obj->$keyGetterMethod();
             $key = $usePrefix ? ($this->getModel() . '_' . $key) : $key;
-            $ret[$key] = $obj->toArray($keyType, $includeLazyLoadColumns, $alreadyDumpedObjects, true);
+            $ret[$key ?? ''] = $obj->toArray($keyType, $includeLazyLoadColumns, $alreadyDumpedObjects, true);
         }
 
         return $ret;

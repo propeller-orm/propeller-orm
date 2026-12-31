@@ -17,6 +17,17 @@
  */
 class PropelObjectCollectionTest extends BookstoreTestBase
 {
+    public function testUnsavedObjectsUseAnEmptyStringForMissingKeys()
+    {
+        $book = new Book();
+        $book->setTitle('Draft');
+        $collection = new PropelObjectCollection([$book]);
+
+        $this->assertSame(['' => $book], $collection->getArrayCopy('Id'));
+        $this->assertSame(['' => 'Draft'], $collection->toKeyValue('Id', 'Title'));
+        $this->assertSame('Draft', $collection->toArray('Id')['']['Title']);
+    }
+
 
     public function testContains()
     {

@@ -126,7 +126,7 @@ class PHP5ObjectNoCollectionBuilder extends PHP5ObjectBuilder
             }";
         } elseif ($col->isPhpPrimitiveType()) {
             $script .= "
-            \$this->$clo = (\$row[0] !== null) ? (" . $col->getPhpType() . ") \$row[0] : null;";
+            \$this->$clo = (\$row[0] !== null) ? (" . $col->getPhpCastType() . ") \$row[0] : null;";
         } elseif ($col->isPhpObjectType()) {
             $script .= "
             \$this->$clo = (\$row[0] !== null) ? new " . $col->getPhpType() . "(\$row[0]) : null;";

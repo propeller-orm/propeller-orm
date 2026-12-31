@@ -1108,7 +1108,7 @@ abstract class " . $this->getClassname() . $extendingPeerClass . "
      */
     public static function getInstanceFromPool(\$key)
     {
-        if (Propel::isInstancePoolingEnabled()) {
+        if (\$key !== null && Propel::isInstancePoolingEnabled()) {
             if (isset(" . $this->getPeerClassname() . "::\$instances[\$key])) {
                 return " . $this->getPeerClassname() . "::\$instances[\$key];
             }
@@ -1195,7 +1195,7 @@ abstract class " . $this->getClassname() . $extendingPeerClass . "
         foreach ($table->getColumns() as $col) {
             if (!$col->isLazyLoad()) {
                 if ($col->isPrimaryKey()) {
-                    $pk = '(' . $col->getPhpType() . ') ' . ($n ? "\$row[\$startcol + $n]" : "\$row[\$startcol]");
+                    $pk = '(' . $col->getPhpCastType() . ') ' . ($n ? "\$row[\$startcol + $n]" : "\$row[\$startcol]");
                     if ($table->hasCompositePrimaryKey()) {
                         $pks[] = $pk;
                     }

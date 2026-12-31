@@ -17,6 +17,19 @@
  */
 class PropelCollectionTest extends BookstoreTestBase
 {
+    public function testIteratorSharesStorageAndTracksTheCurrentPosition()
+    {
+        $collection = new PropelCollection(['first', 'second']);
+        $iterator = $collection->getIterator();
+        $collection[1] = 'updated';
+        $iterator->next();
+        $this->assertSame('updated', $iterator->current());
+        $this->assertSame(1, $collection->getPosition());
+
+        $iterator[0] = 'changed';
+        $this->assertSame('changed', $collection[0]);
+    }
+
     public function testArrayAccess()
     {
         $data = ['bar1', 'bar2', 'bar3'];

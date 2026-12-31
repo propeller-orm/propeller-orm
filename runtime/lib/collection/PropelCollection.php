@@ -382,7 +382,7 @@ class PropelCollection extends ArrayObject
      */
     public function getIterator(): Iterator
     {
-        $this->iterator = new ArrayIterator($this);
+        $this->iterator = parent::getIterator();
 
         return $this->iterator;
     }

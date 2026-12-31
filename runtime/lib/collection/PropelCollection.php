@@ -628,7 +628,7 @@ class PropelCollection extends ArrayObject
         foreach ($this as $key => $obj) {
             $key = null === $keyColumn ? $key : $obj->$keyGetterMethod();
             $key = $usePrefix ? ($this->getModel() . '_' . $key) : $key;
-            $ret[$key] = $obj->toArray($keyType, $includeLazyLoadColumns, $alreadyDumpedObjects, true);
+            $ret[$key ?? ''] = $obj->toArray($keyType, $includeLazyLoadColumns, $alreadyDumpedObjects, true);
         }
 
         return $ret;

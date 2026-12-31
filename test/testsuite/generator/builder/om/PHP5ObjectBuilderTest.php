@@ -66,13 +66,14 @@ class PHP5ObjectBuilderTest extends \PHPUnit\Framework\TestCase
         $builder = new PropelQuickBuilder();
         $builder->setSchema('<database name="cast_test">
             <table name="cast_example">
-                <column name="id" type="INTEGER" primaryKey="true" autoIncrement="true" />
+                <column name="id" type="DOUBLE" primaryKey="true" />
                 <column name="active" type="BOOLEAN" />
                 <column name="score" type="DOUBLE" />
             </table>
         </database>');
-        $this->assertDoesNotMatchRegularExpression('/\((boolean|integer|double|binary)\)/', $builder->getClasses(['object']));
+        $this->assertDoesNotMatchRegularExpression('/\((boolean|integer|double|binary)\)/', $builder->getClasses());
         $builder->buildClasses();
+        $this->assertSame(1.25, CastExamplePeer::getPrimaryKeyFromRow(['1.25']));
         $model = new CastExample();
         $model->hydrate([null, '1', '1.25']);
         $this->assertSame(['Id' => null, 'Active' => true, 'Score' => 1.25], $model->toArray());

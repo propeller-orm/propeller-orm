@@ -426,7 +426,7 @@ class Criteria implements IteratorAggregate
      */
     public function getTableForAlias($alias)
     {
-        if (isset($this->aliases[$alias])) {
+        if ($alias !== null && isset($this->aliases[$alias])) {
             return $this->aliases[$alias];
         }
 
@@ -801,7 +801,7 @@ class Criteria implements IteratorAggregate
         if ($critOrColumn instanceof Criterion) {
             $this->map[$critOrColumn->getTable() . '.' . $critOrColumn->getColumn()] = $criterion;
         } else {
-            $this->map[$critOrColumn] = $criterion;
+            $this->map[$critOrColumn ?? ''] = $criterion;
         }
 
         return $this;

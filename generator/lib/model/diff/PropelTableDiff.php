@@ -521,7 +521,7 @@ class PropelTableDiff
      */
     public function addRemovedFk($fkName, ForeignKey $removedFk)
     {
-        $this->removedFks[$fkName] = $removedFk;
+        $this->removedFks[$fkName ?? ''] = $removedFk;
     }
 
     /**

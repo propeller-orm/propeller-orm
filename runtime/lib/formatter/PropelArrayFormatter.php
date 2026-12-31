@@ -96,7 +96,7 @@ class PropelArrayFormatter extends PropelFormatter
 
         // hydrate main object or take it from registry
         $mainObjectIsNew = false;
-        $mainKey = call_user_func(array($this->peer, 'getPrimaryKeyHashFromRow'), $row);
+        $mainKey = call_user_func(array($this->peer, 'getPrimaryKeyHashFromRow'), $row) ?? '';
         // we hydrate the main object even in case of a one-to-many relationship
         // in order to get the $col variable increased anyway
         $obj = $this->getSingleObjectFromRow($row, $this->class, $col);
@@ -123,7 +123,7 @@ class PropelArrayFormatter extends PropelFormatter
             }
 
             // hydrate related object or take it from registry
-            $key = call_user_func(array($modelWith->getModelPeerName(), 'getPrimaryKeyHashFromRow'), $row, $col);
+            $key = call_user_func(array($modelWith->getModelPeerName(), 'getPrimaryKeyHashFromRow'), $row, $col) ?? '';
             // we hydrate the main object even in case of a one-to-many relationship
             // in order to get the $col variable increased anyway
             $secondaryObject = $this->getSingleObjectFromRow($row, $class, $col);

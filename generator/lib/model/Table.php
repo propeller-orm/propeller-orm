@@ -709,19 +709,20 @@ class Table extends ScopedElement implements IDMethod
     {
         if ($data instanceof Column) {
             $col = $data;
-            if (isset($this->columnsByName[$col->getName()])) {
+            if (isset($this->columnsByName[$col->getName() ?? ''])) {
                 throw new EngineException(sprintf('Column "%s" declared twice in table "%s"', $col->getName(), $this->getName()));
             }
             $col->setTable($this);
             if ($col->isInheritance()) {
                 $this->inheritanceColumn = $col;
             }
-            if (isset($this->columnsByName[$col->getName()])) {
+            $name = $col->getName() ?? '';
+            if (isset($this->columnsByName[$name])) {
                 throw new EngineException('Duplicate column declared: ' . $col->getName());
             }
             $this->columnList[] = $col;
-            $this->columnsByName[$col->getName()] = $col;
-            $this->columnsByLowercaseName[strtolower($col->getName())] = $col;
+            $this->columnsByName[$name] = $col;
+            $this->columnsByLowercaseName[strtolower($name)] = $col;
             $this->columnsByPhpName[$col->getPhpName()] = $col;
             $col->setPosition(count($this->columnList));
             $this->needsTransactionInPostgres |= $col->requiresTransactionInPostgres();

@@ -60,6 +60,24 @@ class PHP5ObjectBuilderTest extends \PHPUnit\Framework\TestCase
     {
         $this->assertEquals('TYPE_PHPNAME', $this->builder->getDefaultKeyType());
     }
+
+    public function testCanonicalCastsAndUnsavedObjectExport()
+    {
+        $builder = new PropelQuickBuilder();
+        $builder->setSchema('<database name="cast_test">
+            <table name="cast_example">
+                <column name="id" type="INTEGER" primaryKey="true" autoIncrement="true" />
+                <column name="active" type="BOOLEAN" />
+                <column name="score" type="DOUBLE" />
+            </table>
+        </database>');
+        $this->assertDoesNotMatchRegularExpression('/\((boolean|integer|double|binary)\)/', $builder->getClasses(['object']));
+        $builder->buildClasses();
+        $model = new CastExample();
+        $model->hydrate([null, '1', '1.25']);
+        $this->assertSame(['Id' => null, 'Active' => true, 'Score' => 1.25], $model->toArray());
+        $this->assertSame('*RECURSION*', $model->toArray(BasePeer::TYPE_PHPNAME, true, ['CastExample' => ['' => true]]));
+    }
 }
 
 class TestablePHP5ObjectBuilder extends PHP5ObjectBuilder

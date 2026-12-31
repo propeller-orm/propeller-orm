@@ -1439,7 +1439,7 @@ abstract class " . $this->getClassname() . " extends " . $parentClass . " ";
             }";
         } elseif ($col->isPhpPrimitiveType()) {
             $script .= "
-            \$this->$clo = isset(\$row[0]) ? (" . $col->getPhpType() . ") \$row[0] : null;";
+            \$this->$clo = isset(\$row[0]) ? (" . $col->getPhpCastType() . ") \$row[0] : null;";
         } elseif ($col->isPhpObjectType()) {
             $script .= "
             \$this->$clo = isset(\$row[0]) ? new " . $col->getPhpType() . "(\$row[0]) : null;";
@@ -1947,7 +1947,7 @@ abstract class " . $this->getClassname() . " extends " . $parentClass . " ";
             if (is_string(\$v)) {
                 \$v = in_array(strtolower(\$v), array('false', 'off', '-', 'no', 'n', '0', '')) ? false : true;
             } else {
-                \$v = (boolean) \$v;
+                \$v = (bool) \$v;
             }
         }
 ";
@@ -2005,7 +2005,7 @@ abstract class " . $this->getClassname() . " extends " . $parentClass . " ";
             }
 
             $script .= "
-            \$v = (" . $col->getPhpType() . ") \$v;
+            \$v = (" . $col->getPhpCastType() . ") \$v;
         }
 ";
         }
@@ -2200,7 +2200,7 @@ abstract class " . $this->getClassname() . " extends " . $parentClass . " ";
             }";
                 } elseif ($col->isPhpPrimitiveType()) {
                     $script .= "
-            \$this->$clo = (\$row[\$startcol + $n] !== null) ? (" . $col->getPhpType() . ") \$row[\$startcol + $n] : null;";
+            \$this->$clo = (\$row[\$startcol + $n] !== null) ? (" . $col->getPhpCastType() . ") \$row[\$startcol + $n] : null;";
                 } elseif ($col->getType() === PropelTypes::OBJECT) {
                     $script .= "
             \$this->$clo = \$row[\$startcol + $n];";
@@ -2430,7 +2430,7 @@ abstract class " . $this->getClassname() . " extends " . $parentClass . " ";
         $referrers = $this->getTable()->getReferrers();
         $hasFks = count($fks) > 0 || count($referrers) > 0;
         $objectClassName = $this->getObjectClassname();
-        $pkGetter = $this->getTable()->hasCompositePrimaryKey() ? 'serialize($this->getPrimaryKey())' : '$this->getPrimaryKey()';
+        $pkGetter = $this->getTable()->hasCompositePrimaryKey() ? 'serialize($this->getPrimaryKey())' : '$this->getPrimaryKey() ?? \'\'';
         $defaultKeyType = $this->getDefaultKeyType();
         $script .= "
     /**
@@ -3587,7 +3587,7 @@ abstract class " . $this->getClassname() . " extends " . $parentClass . " ";
             $i = 0;
             foreach ($fk->getLocalColumns() as $colName) {
                 $col = $table->getColumn($colName);
-                $fktype = $col->getPhpType();
+                $fktype = $col->getPhpCastType();
                 $script .= "
             \$this->set" . $col->getPhpName() . "( ($fktype) \$key[$i] );
 ";
@@ -3597,7 +3597,7 @@ abstract class " . $this->getClassname() . " extends " . $parentClass . " ";
             $lcols = $fk->getLocalColumns();
             $colName = $lcols[0];
             $col = $table->getColumn($colName);
-            $fktype = $col->getPhpType();
+            $fktype = $col->getPhpCastType();
             $script .= "
         \$this->set" . $col->getPhpName() . "( ($fktype) \$key);
 ";

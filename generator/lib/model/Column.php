@@ -512,6 +512,20 @@ class Column extends XMLElement
         return $this->getPhpNative();
     }
 
+    // Keep the declared type for metadata and use canonical names in PHP casts.
+    public function getPhpCastType(): string
+    {
+        $type = $this->getPhpType();
+
+        return match (strtolower($type)) {
+            'boolean' => 'bool',
+            'integer' => 'int',
+            'double' => 'float',
+            'binary' => 'string',
+            default => $type,
+        };
+    }
+
     /**
      * Get the location of this column within the table (one-based).
      *

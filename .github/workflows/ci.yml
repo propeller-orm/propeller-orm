@@ -40,3 +40,10 @@ jobs:
 
       - name: Test
         run: make test
+
+      - name: Check PHP 8.5 deprecations
+        if: matrix.php == '8.5'
+        run: |
+          mysql --host=127.0.0.1 --user=root --password='' < ./test/reset_database.sql
+          ./test/reset_tests.sh
+          bash test/check-deprecations.sh
